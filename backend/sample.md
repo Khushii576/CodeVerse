@@ -1,0 +1,14 @@
+mongodb+srv://new-leetcode-user:sNzkBazfwtRkql7Q@cluster0.0qhz6bz.mongodb.net/leetcode
+
+
+RRjcRWdg8emNBKWCv2usDdhFL3j3HaPD
+
+gssBfbZPDpAhqIiouQXuMcnvdJ8YfaHw   gssBfbZPDpAhqIiouQXuMcnvdJ8YfaHw
+
+fc5e54cff1msh6a9ace2849db563p1fc19djsn77eebd42a37b rapid api key
+
+AIzaSyAZubE8_3xmXp2rZYdcdxjfiAsi0HhB1_0 gemini api key
+135145235989752
+ffQsfhXMR1uD4W9dM1mZM8iiRnY
+
+

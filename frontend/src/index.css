@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+	--brand-bg: #09111f;
+	--brand-surface: #111c2f;
+	--brand-surface-2: #182642;
+	--brand-text: #e7edf8;
+	--brand-muted: #91a2bf;
+	--brand-accent: #16c79a;
+	--brand-accent-2: #20a4f3;
+	--brand-border: rgba(147, 168, 204, 0.2);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Manrope", sans-serif;
+	color: var(--brand-text);
+	background:
+		radial-gradient(circle at 20% 10%, rgba(32, 164, 243, 0.18), transparent 36%),
+		radial-gradient(circle at 90% 90%, rgba(22, 199, 154, 0.16), transparent 30%),
+		linear-gradient(160deg, #060b14 0%, #09111f 48%, #0a1425 100%);
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.app-shell {
+	min-height: 100vh;
+	position: relative;
+	overflow: hidden;
+}
+
+.app-shell::before,
+.app-shell::after {
+	content: "";
+	position: absolute;
+	width: 28rem;
+	height: 28rem;
+	border-radius: 9999px;
+	filter: blur(70px);
+	opacity: 0.35;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.app-shell::before {
+	background: #1d7cc0;
+	top: -10rem;
+	left: -8rem;
+	animation: drift 12s ease-in-out infinite;
+}
+
+.app-shell::after {
+	background: #14b38d;
+	right: -8rem;
+	bottom: -14rem;
+	animation: drift 14s ease-in-out infinite reverse;
+}
+
+.glass-nav {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	backdrop-filter: blur(14px);
+	background: rgba(7, 14, 27, 0.78);
+	border-bottom: 1px solid var(--brand-border);
+}
+
+.brand-title {
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.surface-panel {
+	background: linear-gradient(145deg, rgba(16, 27, 46, 0.9), rgba(11, 19, 33, 0.92));
+	border: 1px solid var(--brand-border);
+	border-radius: 1rem;
+	box-shadow: 0 16px 32px rgba(0, 0, 0, 0.26);
+}
+
+.stat-chip {
+	border: 1px solid rgba(145, 162, 191, 0.25);
+	background: rgba(13, 23, 40, 0.84);
+	border-radius: 9999px;
+	padding: 0.4rem 0.75rem;
+	font-size: 0.8rem;
+	color: var(--brand-muted);
+}
+
+.problem-card {
+	border: 1px solid rgba(144, 167, 207, 0.18);
+	background: linear-gradient(145deg, rgba(14, 24, 40, 0.88), rgba(10, 18, 30, 0.9));
+	transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.problem-card:hover {
+	transform: translateY(-2px);
+	border-color: rgba(32, 164, 243, 0.55);
+	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.auth-shell {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	position: relative;
+	background:
+		radial-gradient(circle at 10% 15%, rgba(31, 128, 186, 0.16), transparent 32%),
+		radial-gradient(circle at 90% 85%, rgba(16, 162, 136, 0.14), transparent 30%),
+		linear-gradient(160deg, #081224 0%, #091527 50%, #0a1a30 100%);
+}
+
+.auth-shell::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 12% 15%, rgba(32, 164, 243, 0.2), transparent 33%),
+		radial-gradient(circle at 84% 80%, rgba(22, 199, 154, 0.2), transparent 28%);
+	pointer-events: none;
+}
+
+.auth-card {
+	width: min(100%, 26rem);
+	position: relative;
+	z-index: 1;
+	border-radius: 1.1rem;
+	border: 1px solid rgba(131, 159, 204, 0.25);
+	background: linear-gradient(160deg, rgba(11, 21, 39, 0.92), rgba(9, 17, 30, 0.96));
+	box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
+}
+
+.auth-heading {
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1.85rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.auth-alert {
+	border: 1px solid rgba(251, 113, 133, 0.38);
+	background: rgba(190, 24, 93, 0.16);
+	color: #fecdd3;
+	padding: 0.65rem 0.8rem;
+	border-radius: 0.65rem;
+	font-size: 0.9rem;
+}
+
+.fade-up {
+	animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes drift {
+	0%,
+	100% {
+		transform: translateY(0px) translateX(0px);
+	}
+	50% {
+		transform: translateY(16px) translateX(8px);
+	}
+}
